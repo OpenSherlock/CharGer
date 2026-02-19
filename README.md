@@ -1,6 +1,9 @@
 # CharGer
 Conceptual Graph Editor by Harry Delugach
 
+Project updates at https://github.com/Conceptual-Graphs/CharGer
+This repo no longer supported
+
 Based on code supplied by Harry Delugach. From his [website](http://www.cs.uah.edu/~delugach/charger.php):
 
 
