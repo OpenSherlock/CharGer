@@ -193,7 +193,7 @@ public class EditFrame extends JFrame
      * Global unique number assigned to this frame; never used again in this
      * session.
      */
-    public int editFrameNum = Global.addEditFrame( this );
+    public int editFrameNum = 0;
     /**
      * basename of graph, not including any suffixes, modalities, etc.
      */
@@ -341,6 +341,13 @@ public class EditFrame extends JFrame
      * @see EditFrame#attachGraphToFrame
      */
     public EditFrame() {
+        System.out.println("DEBUG: EditFrame constructor called!");
+        setup();
+        graphSourceFile = new File( Global.GraphFolderFile, "Untitled" );
+        System.out.println("DEBUG: About to call WindowManager.manageWindow");
+        WindowManager.manageWindow( this );
+        System.out.println("DEBUG: WindowManager.manageWindow called, window count = " + WindowManager.getManagedWindows().size());
+
         setup();
         graphSourceFile = new File( Global.GraphFolderFile, "Untitled" );
         WindowManager.manageWindow( this );
@@ -350,6 +357,7 @@ public class EditFrame extends JFrame
         }
         repaint();
         requestFocus();
+        this.editFrameNum = Global.addEditFrame( this );
     }
 
     /**
@@ -601,7 +609,6 @@ public class EditFrame extends JFrame
         setDefaultCloseOperation( WindowConstants.DO_NOTHING_ON_CLOSE );
 
         Global.addGraph( TheGraph );
-
         try {
             setupComponents();
         } catch ( Exception goodbye ) {
@@ -2369,5 +2376,9 @@ public class EditFrame extends JFrame
         return windowMenu;
     }
 
+    @Override
+    public String toString() {
+        return getTitle();
+    }
 
 }
